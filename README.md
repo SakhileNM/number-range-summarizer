@@ -4,7 +4,7 @@ Input string to collect(String input) contains integers separated by commas (e.g
 
 Duplicate numbers in the input will be ignored (i.e., will be collapsed).
 
-Input may be unsorted — collect will sort numbers ascending before summarizing.
+Input may be unsorted : collect will sort numbers ascending before summarizing.
 
 Non-integer tokens will result in NumberFormatException; unit tests will include an example and expectation.
 
