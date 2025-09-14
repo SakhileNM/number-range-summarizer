@@ -1,34 +1,21 @@
-name: Java CI - Maven
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Debug: show workspace files & sample sources
+        run: |
+          echo "=== repo root listing ==="
+          ls -la
+          echo "--- src/main/java/numberrangesummarizer ---"
+          ls -la src/main/java/numberrangesummarizer || true
+          echo "--- src/test/java/numberrangesummarizer ---"
+          ls -la src/test/java/numberrangesummarizer || true
+          echo "--- show top of impl file ---"
+          sed -n '1,200p' src/main/java/numberrangesummarizer/NumberRangeSummarizerImpl.java || true
+          echo "--- show top of test file ---"
+          sed -n '1,200p' src/test/java/numberrangesummarizer/NumberRangeSummarizerImplTest.java || true
 
       - name: Set up JDK 8
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '8'
-
-      - name: Cache Maven local repository
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.m2/repository
-            ~/.m2/wrapper
-          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-m2-
-
-      - name: Build and run tests (Maven)
-        working-directory: .
-        run: mvn -B -e test
