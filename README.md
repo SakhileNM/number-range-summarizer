@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project implements the **`NumberRangeSummarizer`** interface that was provided.
+This project implements a **`NumberRangeSummarizer`** interface.
 The task is to take a comma-separated list of numbers and produce a comma-delimited string where sequential numbers are grouped into ranges.
 
 **Example:**
