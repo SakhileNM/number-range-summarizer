@@ -60,4 +60,35 @@ public class NumberRangeSummarizerImplTest {
     public void nullInputToSummarizeThrows() {
         summarizer.summarizeCollection(null);
     }
+
+    /**
+     * Logging helper.
+     * Intentionally no assertions — prints example input -> collect() -> summarizeCollection()
+     * so the outputs are visible in CI logs.
+     */
+    @Test
+    public void printExampleInputsAndOutputs_Integrated() {
+        String[] examples = new String[] {
+            "1,3,6,7,8,12,13,14,15,21,22,23,24,31",
+            "8,7,6,6,3,1,15,14,13,12,24,23,22,21,31",
+            "   ",                // empty/whitespace input
+            "1,2,foo,4"           // invalid token (will show NumberFormatException)
+        };
+
+        for (String input : examples) {
+            System.out.println("=== Example input ===");
+            System.out.println(input);
+            try {
+                Collection<Integer> collected = summarizer.collect(input);
+                System.out.println("--- collect() result (sorted, deduped) ---");
+                System.out.println(collected);
+                System.out.println("--- summarizeCollection(...) output ---");
+                System.out.println(summarizer.summarizeCollection(collected));
+            } catch (Exception e) {
+                System.out.println("+++ Threw exception: " + e.getClass().getSimpleName() + " - " + e.getMessage());
+            }
+            System.out.println();
+        }
+    }
+
 }
